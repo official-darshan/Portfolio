@@ -592,12 +592,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* ===========================================
-       13. CONTACT FORM (EmailJS + Topic Chips)
+       13. CONTACT FORM (FormSubmit AJAX + Topic Chips)
     =========================================== */
     function setupContactForm() {
         const form = document.getElementById('contact-form');
         const status = document.getElementById('form-status');
         const msgInput = document.getElementById('message');
+        const submitBtn = form ? form.querySelector('.submit-btn') : null;
+        if (!form) return;
 
         document.querySelectorAll('.topic-chip').forEach(chip => {
             chip.addEventListener('click', () => {
@@ -610,49 +612,54 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        /*
-         * ============================================
-         * HOW TO ENABLE EMAIL SENDING:
-         * ============================================
-         * 1. Go to https://www.emailjs.com and create a free account
-         * 2. Create an Email Service (connect your email)
-         * 3. Create an Email Template
-         * 4. Replace the values below with your actual IDs:
-         *    - YOUR_PUBLIC_KEY → from Account > API Keys
-         *    - YOUR_SERVICE_ID → from Email Services
-         *    - YOUR_TEMPLATE_ID → from Email Templates
-         * 5. In your template, use variables: {{user_name}}, {{user_email}}, {{user_org}}, {{message}}
-         */
-
-        // Uncomment and configure:
-        // emailjs.init('YOUR_PUBLIC_KEY');
-
-        form.addEventListener('submit', (e) => {
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
 
-            status.textContent = 'Sending...';
+            const activeChip = document.querySelector('.topic-chip.active');
+            const topic = activeChip ? activeChip.dataset.topic : 'Portfolio Inquiry';
+            const name = document.getElementById('user_name').value.trim();
+            const email = document.getElementById('user_email').value.trim();
+            const org = document.getElementById('user_org').value.trim() || 'Not specified';
+            const message = msgInput.value.trim();
+
+            if (!name || !email || !message) return;
+
+            if (submitBtn) submitBtn.disabled = true;
+            status.textContent = 'Sending message...';
             status.style.color = 'var(--accent)';
 
-            /* Uncomment when EmailJS is configured:
-            emailjs.sendForm('YOUR_SERVICE_ID', 'YOUR_TEMPLATE_ID', form)
-                .then(() => {
-                    status.textContent = '✓ Message sent successfully!';
+            try {
+                const res = await fetch('https://formsubmit.co/ajax/official.darshan06@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        organization: org,
+                        topic,
+                        message,
+                        _subject: `[Portfolio] ${topic} from ${name}`,
+                        _template: 'table'
+                    })
+                });
+
+                const data = await res.json();
+                if (res.ok && (data.success === 'true' || data.success === true)) {
+                    status.textContent = '✓ Message sent! Thank you for reaching out.';
                     status.style.color = '#22c55e';
                     form.reset();
-                })
-                .catch((err) => {
-                    status.textContent = '✗ Failed to send. Please email me directly.';
-                    status.style.color = '#ef4444';
-                    console.error('EmailJS Error:', err);
-                });
-            */
-
-            // Placeholder response (remove when EmailJS is configured):
-            setTimeout(() => {
-                status.textContent = '✓ Message received! (Demo — configure EmailJS to enable real sending)';
-                status.style.color = '#22c55e';
-                form.reset();
-            }, 1000);
+                } else {
+                    throw new Error(data.message || 'Submission failed');
+                }
+            } catch (err) {
+                status.textContent = '✗ Could not send automatically. Please email official.darshan06@gmail.com directly.';
+                status.style.color = '#ef4444';
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
         });
     }
 
