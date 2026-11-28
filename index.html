@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="description" content="Darshan Mistry — Data Analyst &amp; Data Science Portfolio. Final-year B.Sc. Data Science student specializing in retail forecasting, customer analytics, and Power BI dashboards.">
+    <title>Darshan Mistry — Data Analyst &amp; Data Science</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- =================== PRELOADER =================== -->
+    <div id="preloader">
+        <div class="preloader-inner">
+            <div class="preloader-logo">DM<span class="preloader-dot">.</span></div>
+            <div class="preloader-counter"><span id="counter">0</span></div>
+            <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- =================== CUSTOM CURSOR =================== -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- =================== NOISE OVERLAY =================== -->
+    <div class="noise-overlay"></div>
+
+    <!-- =================== NAVIGATION =================== -->
+    <header id="navbar">
+        <nav>
+            <a href="#hero" class="nav-logo">DM<span>.</span></a>
+            <div class="nav-links">
+                <a href="#about" data-nav>About</a>
+                <a href="#projects" data-nav>Works</a>
+                <a href="#skills" data-nav>Stack</a>
+                <a href="#experience" data-nav>Journey</a>
+                <a href="#contact" data-nav>Contact</a>
+            </div>
+            <a href="mailto:official.darshan06@gmail.com" class="nav-cta">
+                <span>LET'S TALK</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-inner">
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#projects" class="mobile-link">Works</a>
+            <a href="#skills" class="mobile-link">Stack</a>
+            <a href="#experience" class="mobile-link">Journey</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+            <a href="mailto:official.darshan06@gmail.com" class="mobile-cta">LET'S TALK →</a>
+        </div>
+    </div>
+
+    <main>
+
+    <!-- =================== HERO =================== -->
+    <section id="hero">
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-gradient"></div>
+
+        <div class="hero-content">
+            <div class="hero-top">
+                <span class="hero-tag"><i class="fas fa-terminal"></i> Data Analyst · Data Science</span>
+                <span class="hero-status"><span class="status-dot"></span>Open for Opportunities</span>
+            </div>
+
+            <div class="hero-name">
+                <div class="line-mask"><h1 class="reveal-up">DARSHAN</h1></div>
+                <div class="line-mask"><h1 class="reveal-up hero-last">MISTRY<span class="accent-dot">.</span></h1></div>
+            </div>
+
+            <div class="hero-bottom">
+                <p class="hero-subtitle reveal-up">Final-year B.Sc. Data Science student turning business questions into<br><em class="text-accent">clear, actionable insights.</em></p>
+                <div class="hero-ctas">
+                    <a href="#projects" class="btn-primary"><span>View Projects</span><span class="btn-icon">→</span></a>
+                    <a href="https://github.com/official-darshan" target="_blank" rel="noopener noreferrer" class="btn-outline"><span>GitHub Profile</span><span class="btn-icon">↗</span></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-scroll"><div class="scroll-line"></div><span>SCROLL</span></div>
+    </section>
+
+    <!-- =================== ABOUT =================== -->
+    <section id="about">
+        <canvas id="about-canvas"></canvas>
+        <div class="container">
+            <div class="section-label"><span class="label-tag">The Approach</span><span class="label-num">01 / 06</span></div>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="section-heading reveal-up">Most analysts report numbers.<br><em class="text-accent">I decode the story behind them.</em></h2>
+                    <p class="about-desc reveal-up">Final-year B.Sc. Data Science student who enjoys turning business questions into clear, useful insights. Across projects and internships, I have worked with retail forecasting, customer analytics, data preparation, and dashboard-based reporting, getting beyond the numbers to help teams make better-informed decisions.</p>
+                    <div class="about-code">
+                        <div class="code-header">
+                            <div class="code-dots"><span></span><span></span><span></span></div>
+                            <span class="code-filename">pipeline.py</span>
+                            <button type="button" class="code-run-btn" id="run-code-btn"><i class="fas fa-play"></i> Run</button>
+                        </div>
+                        <pre><code id="typed-code"></code><span class="code-cursor">|</span></pre>
+                        <div class="code-output" id="code-output"></div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="about-stage">
+                        <!-- Left: Interactive 3D Isometric Data Bars -->
+                        <div class="side-3d side-left" title="Interactive 3D Data Metrics">
+                            <div class="iso-bars">
+                                <div class="iso-bar b1"><span></span></div>
+                                <div class="iso-bar b2"><span></span></div>
+                                <div class="iso-bar b3"><span></span></div>
+                                <div class="iso-bar b4"><span></span></div>
+                            </div>
+                        </div>
+
+                        <!-- Center: Clean Unobstructed Portrait -->
+                        <div class="about-img-wrap" data-tilt>
+                            <img src="photos/profile_new.jpg" alt="Darshan Mistry — Data Analyst &amp; Data Science" loading="lazy">
+                            <div class="img-frame"></div>
+                            <div class="img-glow"></div>
+                        </div>
+
+                        <!-- Right: Interactive 3D Gyroscope Data Sphere -->
+                        <div class="side-3d side-right" title="Interactive 3D Data Sphere">
+                            <div class="gyro-3d">
+                                <div class="gyro-ring r1"></div>
+                                <div class="gyro-ring r2"></div>
+                                <div class="gyro-ring r3"></div>
+                                <div class="gyro-core"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-kpi" data-tilt>
+                    <div class="kpi-top">
+                        <span class="kpi-tag">PORTFOLIO</span>
+                        <svg class="kpi-spark" viewBox="0 0 60 20"><polyline points="2,16 14,12 26,14 38,6 50,8 58,2" /></svg>
+                    </div>
+                    <div class="kpi-val"><span class="stat-num" data-target="7">0</span><span class="stat-suf">+</span></div>
+                    <p class="kpi-label">Open-Source GitHub Projects</p>
+                    <span class="kpi-detail">RetailCast · EnerVision · AeroFly · Code-Mix</span>
+                </div>
+
+                <div class="stat-kpi" data-tilt>
+                    <div class="kpi-top">
+                        <span class="kpi-tag">SCALE</span>
+                        <svg class="kpi-spark" viewBox="0 0 60 20"><polyline points="2,18 14,15 26,9 38,11 50,4 58,2" /></svg>
+                    </div>
+                    <div class="kpi-val"><span class="stat-num" data-target="844">0</span><span class="stat-suf">K+</span></div>
+                    <p class="kpi-label">Records Modeled in RetailCast</p>
+                    <span class="kpi-detail">Rossmann Sales · XGBoost · R², RMSE, MAPE</span>
+                </div>
+
+                <div class="stat-kpi" data-tilt>
+                    <div class="kpi-top">
+                        <span class="kpi-tag">EXPERIENCE</span>
+                        <svg class="kpi-spark" viewBox="0 0 60 20"><polyline points="2,15 16,15 28,9 42,9 58,3" /></svg>
+                    </div>
+                    <div class="kpi-val"><span class="stat-num" data-target="3">0</span><span class="stat-suf"></span></div>
+                    <p class="kpi-label">Industry Internships</p>
+                    <span class="kpi-detail">Fintech Expert · Channelplay · Webmobi360</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== PROJECTS =================== -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-label"><span class="label-tag">Featured Work</span><span class="label-num">02 / 06</span></div>
+            <div class="projects-header">
+                <h2 class="spaced-title reveal-up">W · O · R · K · S</h2>
+                <p class="projects-sub reveal-up">Solving complex problems with data.</p>
+            </div>
+
+            <div class="projects-list">
+                <!-- Project 1: Full Width -->
+                <a href="https://github.com/official-darshan/Retailcast" target="_blank" rel="noopener noreferrer" class="project-card proj-full" data-tilt>
+                    <div class="proj-img">
+                        <img src="photos/proj_retailcast.jpg" alt="RetailCast — Retail Sales Forecasting Visualization" loading="lazy">
+                        <div class="proj-overlay"><span>VIEW ON GITHUB ↗</span></div>
+                    </div>
+                    <div class="proj-info">
+                        <span class="proj-cat">PYTHON · XGBOOST · FORECASTING</span>
+                        <h3>RetailCast — Retail Sales Forecasting</h3>
+                        <p>Built a retail sales forecasting workflow on 844,338 merged Rossmann Store Sales records. Engineered date, store, promotion, and holiday features; evaluated via R², RMSE, MAE, and MAPE.</p>
+                        <div class="proj-tags"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>pandas</span></div>
+                    </div>
+                </a>
+
+                <!-- Project 2: Right -->
+                <a href="https://github.com/official-darshan/EnerVision-API-AI-Powered-Renewable-Energy-Intelligence-Decision-Support-Platform" target="_blank" rel="noopener noreferrer" class="project-card proj-right" data-tilt>
+                    <div class="proj-img">
+                        <img src="photos/proj_enervision.jpg" alt="EnerVision API — Renewable Energy Intelligence Visualization" loading="lazy">
+                        <div class="proj-overlay"><span>VIEW ON GITHUB ↗</span></div>
+                    </div>
+                    <div class="proj-info">
+                        <span class="proj-cat">ML · REST API · RENEWABLE ENERGY</span>
+                        <h3>EnerVision API — Energy Intelligence</h3>
+                        <p>AI-powered renewable energy decision support platform combining live weather and historical solar data to forecast generation potential and serve explainable recommendations via REST API.</p>
+                        <div class="proj-tags"><span>Python</span><span>Machine Learning</span><span>REST API</span><span>Jupyter</span></div>
+                    </div>
+                </a>
+
+                <!-- Project 3: Left -->
+                <a href="https://github.com/official-darshan/AeroFly-Executive-Booking-Dashboard." target="_blank" rel="noopener noreferrer" class="project-card proj-left" data-tilt>
+                    <div class="proj-img">
+                        <img src="photos/proj_aerofly.jpg" alt="AeroFly Executive Booking Dashboard Visualization" loading="lazy">
+                        <div class="proj-overlay"><span>VIEW ON GITHUB ↗</span></div>
+                    </div>
+                    <div class="proj-info">
+                        <span class="proj-cat">POWER BI · POWER QUERY</span>
+                        <h3>AeroFly Executive Booking Dashboard</h3>
+                        <p>Interactive executive dashboard examining airline booking trends, revenue patterns, routes, destinations, and customer behaviour through KPI indicators and segment filters.</p>
+                        <div class="proj-tags"><span>Power BI</span><span>Power Query</span><span>KPI Dashboards</span></div>
+                    </div>
+                </a>
+
+                <!-- Project 4: Right -->
+                <a href="https://github.com/official-darshan/Code-Mix-Analysis" target="_blank" rel="noopener noreferrer" class="project-card proj-right" data-tilt>
+                    <div class="proj-img">
+                        <img src="photos/proj_codemix.jpg" alt="Code-Mix Analysis Multilingual NLP Visualization" loading="lazy">
+                        <div class="proj-overlay"><span>VIEW ON GITHUB ↗</span></div>
+                    </div>
+                    <div class="proj-info">
+                        <span class="proj-cat">NLP · STREAMLIT · PLOTLY</span>
+                        <h3>Code-Mix Analysis — Multilingual NLP</h3>
+                        <p>Designed a conversation analytics workflow for English, Hindi, and Hinglish text across a 50,000-record synthetic dataset, covering intent, sentiment, resolution, and escalation.</p>
+                        <div class="proj-tags"><span>Python</span><span>scikit-learn</span><span>Streamlit</span><span>Plotly</span></div>
+                    </div>
+                </a>
+
+                <!-- Project 5: Left -->
+                <a href="https://github.com/official-darshan/Athlete_Readiness_Analysis" target="_blank" rel="noopener noreferrer" class="project-card proj-left" data-tilt>
+                    <div class="proj-img">
+                        <img src="photos/proj_athlete.jpg" alt="Athlete Readiness Analysis Biometrics Visualization" loading="lazy">
+                        <div class="proj-overlay"><span>VIEW ON GITHUB ↗</span></div>
+                    </div>
+                    <div class="proj-info">
+                        <span class="proj-cat">ANALYTICS · ANOMALY DETECTION</span>
+                        <h3>Athlete Readiness Analysis</h3>
+                        <p>Analyzes 4,203 football training-session records across 30 athletes, tracking workload, recovery, sleep, personalized baselines, and anomaly detection.</p>
+                        <div class="proj-tags"><span>Python</span><span>Jupyter</span><span>Dashboarding</span></div>
+                    </div>
+                </a>
+
+                <!-- Project 6: Right -->
+                <a href="https://github.com/official-darshan/Wine-Aroma-Price-Analysis" target="_blank" rel="noopener noreferrer" class="project-card proj-right" data-tilt>
+                    <div class="proj-img">
+                        <img src="photos/proj_wine.jpg" alt="Wine Aroma and Price Exploratory Data Analysis Visualization" loading="lazy">
+                        <div class="proj-overlay"><span>VIEW ON GITHUB ↗</span></div>
+                    </div>
+                    <div class="proj-info">
+                        <span class="proj-cat">PYTHON · EXPLORATORY DATA ANALYSIS</span>
+                        <h3>Wine Aroma &amp; Price Analysis</h3>
+                        <p>Examines relationships between wine price, quality, and alcohol content, demonstrating correlation interpretation and pattern identification.</p>
+                        <div class="proj-tags"><span>Python</span><span>pandas</span><span>EDA</span></div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== SKILLS =================== -->
+    <section id="skills">
+        <canvas id="skills-canvas"></canvas>
+        <div class="container">
+            <div class="section-label"><span class="label-tag">The Stack</span><span class="label-num">03 / 06</span></div>
+            <h2 class="section-heading reveal-up">Tools I use to turn<br><em class="text-accent">data into decisions.</em></h2>
+
+            <!-- Floating 3D Objects -->
+            <div class="float-objects">
+                <div class="fl-obj fl-sphere"></div>
+                <div class="fl-obj fl-cube"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+                <div class="fl-obj fl-ring"></div>
+                <div class="fl-obj fl-diamond"></div>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-card" data-tilt>
+                    <span class="sk-icon">💻</span>
+                    <h3>Programming &amp; Data Analysis</h3>
+                    <p>Data preparation, wrangling, and exploratory analysis.</p>
+                    <div class="sk-tags">
+                        <span class="t-primary">Python</span><span class="t-primary">pandas</span>
+                        <span class="t-mid">NumPy</span><span class="t-mid">Jupyter Notebook</span>
+                        <span>Data Cleaning</span><span>EDA</span><span>Feature Engineering</span>
+                    </div>
+                </div>
+
+                <div class="skill-card" data-tilt>
+                    <span class="sk-icon">📊</span>
+                    <h3>BI &amp; Visualization</h3>
+                    <p>Translating metrics into executive dashboards and interactive apps.</p>
+                    <div class="sk-tags">
+                        <span class="t-primary">Power BI</span><span class="t-primary">Power Query</span>
+                        <span class="t-mid">Plotly</span><span class="t-mid">Streamlit</span>
+                        <span>Matplotlib</span><span>Seaborn</span><span>KPI Dashboards</span>
+                    </div>
+                </div>
+
+                <div class="skill-card sk-wide" data-tilt>
+                    <span class="sk-icon">🧠</span>
+                    <h3>Analytics &amp; Machine Learning</h3>
+                    <p>Forecasting, modeling, evaluation, and NLP fundamentals.</p>
+                    <div class="sk-tags">
+                        <span class="t-primary">Sales Forecasting</span><span class="t-primary">scikit-learn</span>
+                        <span class="t-primary">XGBoost</span><span class="t-mid">Regression &amp; Classification</span>
+                        <span class="t-mid">R² / MAE / RMSE / MAPE</span><span>NLP Fundamentals</span>
+                        <span>SQLite</span><span>Git &amp; GitHub</span>
+                    </div>
+                </div>
+
+                <div class="skill-card" data-tilt>
+                    <span class="sk-icon">⚡</span>
+                    <h3>Additional &amp; Emerging Tech</h3>
+                    <p>Continuous learning across modern AI and engineering practices.</p>
+                    <div class="sk-tags">
+                        <span class="t-primary">Generative AI</span><span class="t-mid">DevOps Essentials</span>
+                        <span>REST APIs</span><span>Data Storytelling</span>
+                    </div>
+                </div>
+
+                <div class="skill-card" data-tilt>
+                    <span class="sk-icon">🤝</span>
+                    <h3>Leadership &amp; Languages</h3>
+                    <p>Stakeholder communication across campus and corporate teams.</p>
+                    <div class="sk-tags">
+                        <span class="t-primary">Placement Cell Joint Secretary</span><span class="t-mid">Customer Advisory</span>
+                        <span>English</span><span>Hindi</span><span>Gujarati</span><span>Marathi</span><span>Kutchi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== EXPERIENCE =================== -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-label"><span class="label-tag">The Journey</span><span class="label-num">04 / 06</span></div>
+            <h2 class="section-heading reveal-up">Every dataset has a story.<br><em class="text-accent">Here's mine.</em></h2>
+
+            <div class="timeline">
+                <div class="tl-line"></div>
+
+                <div class="tl-item">
+                    <div class="tl-dot"><div class="dot-pulse"></div></div>
+                    <div class="tl-date">SEP 2026 – OCT 2026</div>
+                    <div class="tl-card">
+                        <div class="tl-head">
+                            <h3><span class="annotate-wrap">Data Analyst Intern<svg class="annotate-svg" viewBox="0 0 220 14" preserveAspectRatio="none"><path d="M2,10 Q60,2 110,9 T218,6" /></svg></span></h3>
+                            <span class="tl-note">✎ Business Reporting &amp; Prep</span>
+                        </div>
+                        <span class="tl-company">FINTECH EXPERT TECHNOLOGIES PVT. LTD. · MUMBAI</span>
+                        <p>Worked on data analysis, data preparation, reporting, and visualization for assigned business activities. Supported dataset organization and communicated findings through structured reports and visual outputs.</p>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-date">JUL 2026 – AUG 2026</div>
+                    <div class="tl-card">
+                        <div class="tl-head">
+                            <h3><span class="annotate-wrap">Mac Squad Intern<svg class="annotate-svg" viewBox="0 0 220 14" preserveAspectRatio="none"><path d="M2,9 Q70,3 140,10 T218,5" /></svg></span></h3>
+                            <span class="tl-note">✎ 1-on-1 Advisory</span>
+                        </div>
+                        <span class="tl-company">CHANNELPLAY LIMITED | CROMA, BORIVALI, MUMBAI</span>
+                        <p>Engaged walk-in customers in live, one-to-one consultations to understand needs, usage preferences, and budgets—guiding purchase decisions across iPhone, iPad, and MacBook ecosystems through active listening and tailored recommendations.</p>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-date">APR 2026 – MAY 2026</div>
+                    <div class="tl-card">
+                        <div class="tl-head">
+                            <h3><span class="annotate-wrap">Data Analyst Intern<svg class="annotate-svg" viewBox="0 0 220 14" preserveAspectRatio="none"><path d="M2,10 Q60,2 110,9 T218,6" /></svg></span></h3>
+                            <span class="tl-note">✎ ML &amp; Dashboards</span>
+                        </div>
+                        <span class="tl-company">WEBMOBI360</span>
+                        <p>Sourced and prepared data independently to address business problem statements. Developed and trained machine-learning models, translated findings into dashboards, and presented business implications.</p>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-date">2025 – 2026</div>
+                    <div class="tl-card">
+                        <div class="tl-head">
+                            <h3><span class="annotate-wrap">Joint Secretary, Student Committee<svg class="annotate-svg" viewBox="0 0 220 14" preserveAspectRatio="none"><path d="M2,9 Q80,2 150,9 T218,6" /></svg></span></h3>
+                            <span class="tl-note">✎ Placement Leadership</span>
+                        </div>
+                        <span class="tl-company">KES SHROFF COLLEGE PLACEMENT CELL</span>
+                        <p>Supported placement activities and communication with HR teams and company representatives. Contributed to corporate-event coordination, student engagement, documentation, and committee selection.</p>
+                    </div>
+                </div>
+
+                <div class="tl-item">
+                    <div class="tl-dot"></div>
+                    <div class="tl-date">2024 – PRESENT</div>
+                    <div class="tl-card">
+                        <div class="tl-head">
+                            <h3><span class="annotate-wrap">B.Sc. Data Science<svg class="annotate-svg" viewBox="0 0 220 14" preserveAspectRatio="none"><path d="M2,10 Q60,2 110,9 T218,6" /></svg></span></h3>
+                            <span class="tl-note">✎ Core Foundation</span>
+                        </div>
+                        <span class="tl-company">KES SHROFF COLLEGE, MUMBAI</span>
+                        <p>Final-year undergraduate mastering statistics, Python, machine learning, forecasting, and end-to-end analytics workflows.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== CERTIFICATIONS =================== -->
+    <section id="certifications">
+        <canvas id="cert-canvas"></canvas>
+        <div class="container">
+            <div class="section-label"><span class="label-tag">Credentials</span><span class="label-num">05 / 06</span></div>
+            <h2 class="section-heading reveal-up">Verified<br><em class="text-accent">Metadata.</em></h2>
+
+            <div class="cert-grid">
+                <div class="cert-card" data-tilt>
+                    <div class="cert-image">
+                        <img src="photos/DA_W_PY.png" alt="IBM Data Analysis with Python (DA0101EN) Certificate" loading="lazy">
+                        <span class="cert-badge">IBM · OCT 2025</span>
+                    </div>
+                    <div class="cert-info">
+                        <div class="cert-meta"><span>Data Analysis with Python</span><span>DA0101EN ✓</span></div>
+                        <div class="cert-tags"><span>EDA</span><span>pandas</span><span>Visualization</span></div>
+                    </div>
+                </div>
+
+                <div class="cert-card" data-tilt>
+                    <div class="cert-image">
+                        <img src="photos/PY_F_DS.png" alt="IBM Python 101 for Data Science (PY0101EN) Certificate" loading="lazy">
+                        <span class="cert-badge">IBM · JUL 2025</span>
+                    </div>
+                    <div class="cert-info">
+                        <div class="cert-meta"><span>Python 101 for Data Science</span><span>PY0101EN ✓</span></div>
+                        <div class="cert-tags"><span>Python</span><span>NumPy</span><span>Analytics</span></div>
+                    </div>
+                </div>
+
+                <div class="cert-card" data-tilt>
+                    <div class="cert-image">
+                        <img src="photos/DevOps.png" alt="L&amp;T EduTech DevOps Essentials Certificate" loading="lazy">
+                        <span class="cert-badge">L&amp;T EDUTECH</span>
+                    </div>
+                    <div class="cert-info">
+                        <div class="cert-meta"><span>DevOps Essentials (23 hrs)</span><span>6 Courses ✓</span></div>
+                        <div class="cert-tags"><span>CI/CD</span><span>DevOps</span><span>Git</span></div>
+                    </div>
+                </div>
+
+                <div class="cert-card" data-tilt>
+                    <div class="cert-image">
+                        <img src="photos/Outskill_original.jpg" alt="Outskill Generative AI Mastermind Certificate" loading="lazy">
+                        <span class="cert-badge">OUTSKILL</span>
+                    </div>
+                    <div class="cert-info">
+                        <div class="cert-meta"><span>Generative AI Mastermind</span><span>Verified ✓</span></div>
+                        <div class="cert-tags"><span>GenAI</span><span>LLMs</span><span>Prompting</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== CONTACT =================== -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-label"><span class="label-tag">Get in Touch</span><span class="label-num">06 / 06</span></div>
+
+            <div class="contact-grid">
+                <div class="contact-left">
+                    <h2 class="contact-heading reveal-up">Let's start<br><em class="text-accent">from data.</em></h2>
+                    <p class="contact-sub">I'm open to Data Analyst / Data Science internships, full-time roles, and collaborative analytics projects.</p>
+                    <div class="contact-details">
+                        <a href="mailto:official.darshan06@gmail.com" class="c-link"><i class="fas fa-envelope"></i><span>official.darshan06@gmail.com</span></a>
+                        <a href="tel:+919372935304" class="c-link"><i class="fas fa-phone"></i><span>+91 9372935304</span></a>
+                        <div class="c-link"><i class="fas fa-location-dot"></i><span>Mumbai, India</span></div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="https://www.linkedin.com/in/darshan-mistry-249741297" class="social-pill" target="_blank" rel="noopener noreferrer">LINKEDIN ↗</a>
+                        <a href="https://github.com/official-darshan" class="social-pill" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+                    </div>
+                </div>
+
+                <div class="contact-right">
+                    <div class="form-terminal-bar">
+                        <div class="terminal-dots"><span></span><span></span><span></span></div>
+                        <span class="terminal-title">// INITIATE_COLLABORATION.py</span>
+                        <span class="terminal-status"><span class="status-dot"></span>ONLINE</span>
+                    </div>
+
+                    <div class="topic-chips">
+                        <button type="button" class="topic-chip active" data-topic="Data Analyst Internship">Internship</button>
+                        <button type="button" class="topic-chip" data-topic="Full-Time Data Role">Full-Time Role</button>
+                    </div>
+
+                    <form id="contact-form">
+                        <div class="form-row-2">
+                            <div class="form-group">
+                                <input type="text" id="user_name" name="user_name" required autocomplete="name" placeholder=" ">
+                                <label for="user_name">Your Name</label>
+                                <div class="form-line"></div>
+                            </div>
+                            <div class="form-group">
+                                <input type="email" id="user_email" name="user_email" required autocomplete="email" placeholder=" ">
+                                <label for="user_email">Email Address</label>
+                                <div class="form-line"></div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="user_org" name="user_org" autocomplete="organization" placeholder=" ">
+                            <label for="user_org">Organization / Company</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="message" name="message" rows="4" required placeholder=" "></textarea>
+                            <label for="message">Tell me about the opportunity...</label>
+                            <div class="form-line"></div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <span>Send Message</span><span class="btn-icon">→</span>
+                        </button>
+                        <p class="form-status" id="form-status"></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- =================== FOOTER =================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-big-name">
+                <span>D</span><span>A</span><span>R</span><span>S</span><span>H</span><span>A</span><span>N</span>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Darshan Mistry — Built with code and curiosity.</p>
+                <div class="footer-links">
+                    <a href="#hero">Back to Top ↑</a>
+                    <a href="https://www.linkedin.com/in/darshan-mistry-249741297" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/official-darshan" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="mailto:official.darshan06@gmail.com">Email</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =================== LIGHTBOX =================== -->
+    <div id="lightbox" class="lightbox">
+        <button class="lb-close" aria-label="Close lightbox">&times;</button>
+        <img class="lb-img" src="" alt="Certificate Preview">
+    </div>
+
+    <!-- =================== SCRIPTS =================== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
