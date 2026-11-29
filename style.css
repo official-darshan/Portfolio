@@ -1376,6 +1376,28 @@ nav {
     border-color: rgba(0, 229, 255, 0.3) !important;
 }
 
+.sk-partition {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0 14px;
+}
+
+.sk-partition::before,
+.sk-partition::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.25), transparent);
+}
+
+.sk-partition span {
+    font-family: var(--font-m);
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    color: var(--text2);
+}
+
 /* ===== 11. EXPERIENCE ===== */
 #experience {
     padding: 140px 0;
