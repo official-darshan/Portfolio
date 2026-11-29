@@ -1733,16 +1733,25 @@ nav {
     overflow: hidden;
 }
 
-#contact::before {
+#contact::before,
+#contact::after {
     content: '';
     position: absolute;
-    top: -120px;
-    right: -120px;
     width: 520px;
     height: 520px;
     background: radial-gradient(circle, rgba(0, 229, 255, 0.12) 0%, rgba(124, 58, 237, 0.08) 40%, transparent 70%);
     pointer-events: none;
     z-index: 0;
+}
+
+#contact::before {
+    top: -120px;
+    right: -120px;
+}
+
+#contact::after {
+    bottom: -120px;
+    left: -120px;
 }
 
 #contact .container {
