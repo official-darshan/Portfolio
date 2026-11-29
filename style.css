@@ -1676,19 +1676,32 @@ nav {
     letter-spacing: 1px;
 }
 
-.cert-info { padding: 20px; }
+.cert-info { padding: 20px 22px; }
 
 .cert-meta {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 12px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
 }
 
-.cert-meta span {
+.cert-meta span:first-child {
+    font-family: var(--font-d);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.cert-meta span:last-child {
     font-family: var(--font-m);
-    font-size: 0.7rem;
-    color: var(--text2);
-    letter-spacing: 0.5px;
+    font-size: 0.68rem;
+    color: var(--accent);
+    padding: 3px 10px;
+    border-radius: 50px;
+    background: rgba(0, 229, 255, 0.08);
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    white-space: nowrap;
 }
 
 .cert-tags {
