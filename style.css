@@ -1560,6 +1560,14 @@ nav {
     gap: 24px;
 }
 
+.cert-wide {
+    grid-column: span 2;
+}
+
+.cert-wide .cert-image {
+    height: 280px;
+}
+
 .cert-card {
     position: relative;
     background: var(--bg-card);
@@ -2163,6 +2171,8 @@ footer::after {
     .sk-wide { grid-column: span 1; }
 
     .cert-grid { grid-template-columns: 1fr; }
+    .cert-wide { grid-column: span 1; }
+    .cert-wide .cert-image { height: 200px; }
     .form-row-2 { grid-template-columns: 1fr; }
     .contact-right { padding: 24px; }
 
