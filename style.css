@@ -1565,18 +1565,19 @@ nav {
 }
 
 .cert-wide .cert-image {
-    height: 280px;
+    height: 300px;
 }
 
 .cert-card {
     position: relative;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.045) 0%, rgba(10, 12, 16, 0.92) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
     overflow: hidden;
-    transition: all 0.4s var(--ease);
+    transition: all 0.45s var(--ease);
     transform-style: preserve-3d;
     cursor: pointer;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
 
 .cert-card::after {
@@ -1593,73 +1594,72 @@ nav {
     transform: translateX(100%);
 }
 
-.cert-outskill {
-    background: linear-gradient(135deg, #071309 0%, #0d2211 100%) !important;
-    border-bottom: 1px solid rgba(163, 230, 53, 0.2);
-}
-
-.outskill-art {
-    text-align: center;
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.outskill-brand {
-    font-family: var(--font-m);
-    font-size: 0.75rem;
-    letter-spacing: 3px;
-    color: #a3e635;
-}
-
-.outskill-art strong {
-    font-family: var(--font-d);
-    font-size: 1.35rem;
-    color: var(--text);
-}
-
-.outskill-art small {
-    font-family: var(--font-m);
-    font-size: 0.7rem;
-    color: var(--text2);
-}
-
-.cert-card {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
-    transition: all 0.4s var(--ease);
-    transform-style: preserve-3d;
-    cursor: pointer;
-}
-
 .cert-card:hover {
     transform: translateY(-10px);
     border-color: var(--border-h);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 229, 255, 0.1);
 }
 
 .cert-image {
     position: relative;
-    height: 200px;
+    height: 225px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg3);
+    padding: 18px 22px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(0, 229, 255, 0.14), transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(124, 58, 237, 0.16), transparent 55%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        #070a0f;
+    background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px, 100% 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    perspective: 900px;
+}
+
+.cert-image::before {
+    content: 'EXPAND ⤢';
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+    z-index: 4;
+    font-family: var(--font-m);
+    font-size: 0.6rem;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 50px;
+    background: rgba(5, 8, 12, 0.82);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: all 0.3s var(--ease);
+    pointer-events: none;
+}
+
+.cert-card:hover .cert-image::before {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .cert-image img {
-    width: 100%;
-    height: 100%;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
     object-fit: contain;
-    padding: 10px;
-    transition: transform 0.4s var(--ease);
+    border-radius: 10px;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    transform: rotateX(5deg) scale(0.96);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
 }
 
-.cert-card:hover .cert-image img { transform: scale(1.05); }
+.cert-card:hover .cert-image img {
+    transform: rotateX(0deg) scale(1.03);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.85), 0 0 24px rgba(0, 229, 255, 0.18);
+}
 
 .cert-badge {
     position: absolute;
